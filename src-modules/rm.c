@@ -16,6 +16,7 @@ int walk_rm(const char *path)
       perror(path);
       return 1;
     }
+    return 0;
   }
 
   DIR *dir = opendir(path);
