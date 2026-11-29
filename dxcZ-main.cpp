@@ -164,7 +164,7 @@ int main(void)
   std::string data_file = run_path+"/data/command.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
   while(running){
-  std::cout<<"\033[33m"<<getcwd(NULL, 0)<<"\033[37m"<<"-> "<<"\033[1;34m";
+  std::cout<<"\033[33m("<<getcwd(NULL, 0)<<")\033[37m"<<"-> "<<"\033[1;34m";
     
     if(!std::getline(std::cin, input)) break;
     if(input.empty()) continue;
