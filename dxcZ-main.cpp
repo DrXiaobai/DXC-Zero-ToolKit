@@ -127,6 +127,31 @@ int init_command_system(const std::string &data_path)
   return 0;
 }
 
+void list_commands(const std::string &data_file)
+{
+  std::ifstream file(data_file);
+  if(!file.is_open()){
+    std::cerr<<"[ERROR] CANNOT OPEN COMMAND DATA FILE: "<<data_file<<"\n";
+    return;
+  }
+
+  std::cout<<"Built-in commands: exit, clear, version(ver), cd, command\n";
+  std::cout<<"Configured commands: \n";
+  
+  std::string line;
+  while(std::getline(file, line)){
+    if(line.empty() || line[0]=='#') continue;
+
+    std::istringstream iss(line);
+    std::string cmd_name;
+    std::string exec_path;
+
+    if(iss >> cmd_name >> exec_path){
+      std::cout<<"  "<<cmd_name<<"\n";
+    }
+  }
+}
+
 int main(void)
 {
   static const std::string path = get_executable_dir()+" -> ";
@@ -149,6 +174,7 @@ int main(void)
       continue;
     }
     if(input == "version" || input == "ver"){std::cout<<VERSION<<"\n"; continue;}
+    if(input == "commands"){list_commands(data_file);}
 
     std::vector<std::string> args;
     std::stringstream ss(input);
@@ -157,6 +183,30 @@ int main(void)
       args.push_back(word);
     }
     if(!args.empty()){
+      if(args[0] == "cd"){
+        if(args.size() > 2){
+          std::cerr<<"Usage: cd [dir]\n";
+        }
+        else{
+          const char *target = NULL;
+
+          if(args.size() == 1){
+            target = std::getenv("HOME");
+            if(target == NULL){
+              std::cerr<<"cd: HOME is not set\n";
+              continue;
+            }
+          }
+          else{
+            target = args[1].c_str();
+          }
+
+          if(chdir(target) != 0){
+            perror("cd");
+          }
+        }
+        continue;
+      }
       find_command(args, data_file, run_path);
     }
   }
