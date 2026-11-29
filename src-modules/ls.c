@@ -3,7 +3,6 @@
 
 #include <stdio.h>
 #include <ftw.h>
-#include <stdlib.h>
 
 int print_name(const char *fpath, const struct stat *sb, int typeflag, struct FTW *ftwbuf)
 {
@@ -32,9 +31,7 @@ int main(int argc, char *argv[])
     print_dir_contents(argv[1]);
   }
   else if(argc == 1){
-    //char *curr_dir = getenv("PWD");
     char *curr_dir = ".";
-    //printf("%s\n", curr_dir);
     print_dir_contents(curr_dir);
   }
 

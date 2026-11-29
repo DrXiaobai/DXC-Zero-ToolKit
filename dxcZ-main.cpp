@@ -135,7 +135,7 @@ void list_commands(const std::string &data_file)
     return;
   }
 
-  std::cout<<"Built-in commands: exit, clear, version(ver), cd, command\n";
+  std::cout<<"Built-in commands: exit, clear, version(ver), cd, commands\n";
   std::cout<<"Configured commands: \n";
   
   std::string line;
@@ -164,7 +164,7 @@ int main(void)
   std::string data_file = run_path+"/data/command.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
   while(running){
-    std::cout<<path;
+  std::cout<<"\033[33m"<<getcwd(NULL, 0)<<"\033[37m"<<"-> "<<"\033[1;34m";
     
     if(!std::getline(std::cin, input)) break;
     if(input.empty()) continue;
@@ -174,7 +174,7 @@ int main(void)
       continue;
     }
     if(input == "version" || input == "ver"){std::cout<<VERSION<<"\n"; continue;}
-    if(input == "commands"){list_commands(data_file);}
+    if(input == "commands"){list_commands(data_file);continue;}
 
     std::vector<std::string> args;
     std::stringstream ss(input);
