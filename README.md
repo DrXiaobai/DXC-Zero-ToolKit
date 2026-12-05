@@ -1,5 +1,281 @@
 ### README ###
 
+# DXC Zero CLI / DXC Zero 命令行工具
+
+## English
+
+DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads commands from `data/command.data` and launches independent executable modules.
+
+### Features
+
+- Custom command registration
+- Independent C/C++ modules
+- Directory navigation
+- File and directory operations
+- Hex file viewing
+- Recursive directory listing
+- Image viewing
+
+### Built-in Commands
+
+| Command | Description |
+|---|---|
+| `ls [directory]` | List files and directories |
+| `tree-ls [directory]` | List a directory as a tree |
+| `cat <file>...` | Print file contents |
+| `touch <file>...` | Create files |
+| `mkdir <directory>...` | Create directories |
+| `rm <file-or-directory>...` | Remove files or directories |
+| `mv <source> <destination>` | Rename or move files |
+| `pwd` | Print the current directory |
+| `hex-view <file>` | View file contents as hexadecimal |
+| `image-view <image>` | Open an image |
+| `iv <image>` | Alias of `image-view` |
+| `cd [directory]` | Change directory |
+| `clear` | Clear the terminal |
+| `commands` | List registered commands |
+| `version`, `ver` | Print the version |
+| `exit` | Exit DXC Zero |
+
+### Requirements
+
+- Linux
+- GCC
+- G++
+- GNU Make
+- SDL2 development package, required by `image-view`
+
+On Ubuntu/Debian:
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config libsdl2-dev
+```
+
+### Build
+
+Run the following command in the repository root:
+
+```bash
+make
+```
+
+Rebuild from scratch:
+
+```bash
+make clean
+make
+```
+
+### Run
+
+```bash
+./dxcZ-main
+```
+
+Run it from the repository root so that it can find `data/command.data` and the `modules/` directory.
+
+### Project Structure
+
+```text
+DXC-Zero-ToolKit/
+├── dxcZ-main.cpp
+├── Makefile
+├── data/
+│   └── command.data
+├── header/
+│   └── defines.h
+├── src-modules/
+│   ├── cat.c
+│   ├── ls.c
+│   └── ...
+└── modules/
+```
+
+### Command Configuration
+
+Commands are registered in `data/command.data` using this format:
+
+```text
+command-name executable-path
+```
+
+Example:
+
+```text
+ls ./modules/ls
+tree-ls ./modules/tree-ls
+```
+
+Lines beginning with `#` are comments.
+
+### Adding a Module
+
+1. Create a C source file in `src-modules/`.
+2. Implement a normal executable entry point:
+
+```c
+int main(int argc, char *argv[])
+{
+    return 0;
+}
+```
+
+3. Add a Makefile rule if the output name differs from the source name.
+
+```makefile
+modules/example: src-modules/example.c | modules
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@
+```
+
+4. Register the command in `data/command.data`:
+
+```text
+example ./modules/example
+```
+
+---
+
+## 中文
+
+DXC Zero 是一个使用 C++ 编写的轻量级 Linux 命令行工具。它会读取 `data/command.data`，并启动独立的可执行模块来处理命令。
+
+### 功能
+
+- 自定义命令注册
+- 独立 C/C++ 模块
+- 切换工作目录
+- 文件和目录操作
+- 十六进制查看文件
+- 树形列出目录
+- 查看图片
+
+### 内置命令
+
+| 命令 | 功能 |
+|---|---|
+| `ls [目录]` | 列出文件和目录 |
+| `tree-ls [目录]` | 树形列出目录 |
+| `cat <文件>...` | 输出文件内容 |
+| `touch <文件>...` | 创建文件 |
+| `mkdir <目录>...` | 创建目录 |
+| `rm <文件或目录>...` | 删除文件或目录 |
+| `mv <源> <目标>` | 移动或重命名文件 |
+| `pwd` | 显示当前目录 |
+| `hex-view <文件>` | 十六进制查看文件 |
+| `image-view <图片>` | 打开图片 |
+| `iv <图片>` | `image-view` 的别名 |
+| `cd [目录]` | 切换目录 |
+| `clear` | 清屏 |
+| `commands` | 列出已注册命令 |
+| `version`、`ver` | 显示版本 |
+| `exit` | 退出 DXC Zero |
+
+### 环境要求
+
+- Linux
+- GCC
+- G++
+- GNU Make
+- SDL2 开发包，供 `image-view` 使用
+
+Ubuntu/Debian 系统可运行：
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config libsdl2-dev
+```
+
+### 编译
+
+请在仓库根目录运行：
+
+```bash
+make
+```
+
+重新完整编译：
+
+```bash
+make clean
+make
+```
+
+清理编译产物：
+
+```bash
+make clean
+```
+
+### 运行
+
+```bash
+./dxcZ-main
+```
+
+请从仓库根目录运行，以便程序找到 `data/command.data` 和 `modules/`。
+
+### 项目结构
+
+```text
+DXC-Zero-ToolKit/
+├── dxcZ-main.cpp
+├── Makefile
+├── data/
+│   └── command.data
+├── header/
+│   └── defines.h
+├── src-modules/
+│   ├── cat.c
+│   ├── ls.c
+│   └── ...
+└── modules/
+```
+
+### 命令配置
+
+命令注册在 `data/command.data` 中，格式为：
+
+```text
+命令名称 可执行文件路径
+```
+
+例如：
+
+```text
+ls ./modules/ls
+tree-ls ./modules/tree-ls
+```
+
+以 `#` 开头的行是注释。
+
+### 添加新模块
+
+1. 在 `src-modules/` 中创建 C 源文件。
+2. 实现可执行程序入口：
+
+```c
+int main(int argc, char *argv[])
+{
+    return 0;
+}
+```
+
+3. 如果输出名称与源文件名称不同，在 Makefile 中添加编译规则：
+
+```makefile
+modules/example: src-modules/example.c | modules
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@
+```
+
+4. 在 `data/command.data` 中注册：
+
+```text
+example ./modules/example
+```
+
+## License / 开源许可证
+
 ### Apache License ###
 Version 2.0, January 2004
 http://www.apache.org/licenses/
@@ -37,4 +313,7 @@ You may add Your own copyright statement to Your modifications and may provide a
 8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
 
 9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
-END OF TERMS AND CONDITIONS
+
+License terms are declared in the project repository.
+许可证条款以项目仓库中的声明为准。
+

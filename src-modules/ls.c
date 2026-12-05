@@ -26,7 +26,7 @@ static int list_directory(const char *path, int show_header)
 
     struct stat st;
     if(fstatat(dirfd(dir), entry->d_name, &st, 0)==0 && S_ISDIR(st.st_mode)){
-      printf("\033[1;34m%s\033[0m\n", entry->d_name);
+      printf("\033[1;34m%s\033[0m/\n", entry->d_name);
     }
     else{
       printf("\033[0;37m%s\033[0m\n", entry->d_name);
