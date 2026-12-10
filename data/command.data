@@ -11,3 +11,5 @@ mkdir ./modules/mkdir
 rm ./modules/rm
 pwd ./modules/pwd
 mv ./modules/mv
+famous-saying ./modules/famous-saying
+fs ./modules/famous-saying
