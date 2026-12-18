@@ -13,3 +13,8 @@ pwd ./modules/pwd
 mv ./modules/mv
 famous-saying ./modules/famous-saying
 fs ./modules/famous-saying
+cp ./modules/cp
+
+# own config
+
+nvim /usr/bin/nvim
