@@ -1,12 +1,10 @@
 ### README ###
 
-# DXC Zero CLI / DXC Zero 命令行工具
-
-## English
+# DXC Zero CLI
 
 DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads commands from `data/command.data` and launches independent executable modules.
 
-### Features
+### Features (2026-12-19 CST)
 
 - Custom command registration
 - Independent C/C++ modules
@@ -15,6 +13,9 @@ DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads 
 - Hex file viewing
 - Recursive directory listing
 - Image viewing
+- Copy file
+- Print famous-saying
+- Print size of the file
 
 ### Built-in Commands
 
@@ -35,6 +36,10 @@ DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads 
 | `clear` | Clear the terminal |
 | `commands` | List registered commands |
 | `version`, `ver` | Print the version |
+| 'faumos-saying', 'fs' | Print the famous-sayings |
+| 'reload-commands', '_rs' | Reload the commands in the data/commands.data |
+| 'size <file>' | Print size of the file |
+| 'cp <file> <file>' | Copy the file |
 | `exit` | Exit DXC Zero |
 
 ### Requirements
@@ -133,146 +138,7 @@ modules/example: src-modules/example.c | modules
 ```text
 example ./modules/example
 ```
-
----
-
-## 中文
-
-DXC Zero 是一个使用 C++ 编写的轻量级 Linux 命令行工具。它会读取 `data/command.data`，并启动独立的可执行模块来处理命令。
-
-### 功能
-
-- 自定义命令注册
-- 独立 C/C++ 模块
-- 切换工作目录
-- 文件和目录操作
-- 十六进制查看文件
-- 树形列出目录
-- 查看图片
-
-### 内置命令
-
-| 命令 | 功能 |
-|---|---|
-| `ls [目录]` | 列出文件和目录 |
-| `tree-ls [目录]` | 树形列出目录 |
-| `cat <文件>...` | 输出文件内容 |
-| `touch <文件>...` | 创建文件 |
-| `mkdir <目录>...` | 创建目录 |
-| `rm <文件或目录>...` | 删除文件或目录 |
-| `mv <源> <目标>` | 移动或重命名文件 |
-| `pwd` | 显示当前目录 |
-| `hex-view <文件>` | 十六进制查看文件 |
-| `image-view <图片>` | 打开图片 |
-| `iv <图片>` | `image-view` 的别名 |
-| `cd [目录]` | 切换目录 |
-| `clear` | 清屏 |
-| `commands` | 列出已注册命令 |
-| `version`、`ver` | 显示版本 |
-| `exit` | 退出 DXC Zero |
-
-### 环境要求
-
-- Linux
-- GCC
-- G++
-- GNU Make
-- SDL2 开发包，供 `image-view` 使用
-
-Ubuntu/Debian 系统可运行：
-
 ```bash
-sudo apt update
-sudo apt install build-essential pkg-config libsdl2-dev
-```
-
-### 编译
-
-请在仓库根目录运行：
-
-```bash
-make
-```
-
-重新完整编译：
-
-```bash
-make clean
-make
-```
-
-清理编译产物：
-
-```bash
-make clean
-```
-
-### 运行
-
-```bash
-./dxcZ-main
-```
-
-请从仓库根目录运行，以便程序找到 `data/command.data` 和 `modules/`。
-
-### 项目结构
-
-```text
-DXC-Zero-ToolKit/
-├── dxcZ-main.cpp
-├── Makefile
-├── data/
-│   └── command.data
-├── header/
-│   └── defines.h
-├── src-modules/
-│   ├── cat.c
-│   ├── ls.c
-│   └── ...
-└── modules/
-```
-
-### 命令配置
-
-命令注册在 `data/command.data` 中，格式为：
-
-```text
-命令名称 可执行文件路径
-```
-
-例如：
-
-```text
-ls ./modules/ls
-tree-ls ./modules/tree-ls
-```
-
-以 `#` 开头的行是注释。
-
-### 添加新模块
-
-1. 在 `src-modules/` 中创建 C 源文件。
-2. 实现可执行程序入口：
-
-```c
-int main(int argc, char *argv[])
-{
-    return 0;
-}
-```
-
-3. 如果输出名称与源文件名称不同，在 Makefile 中添加编译规则：
-
-```makefile
-modules/example: src-modules/example.c | modules
-	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@
-```
-
-4. 在 `data/command.data` 中注册：
-
-```text
-example ./modules/example
-```
 
 ## License / 开源许可证
 

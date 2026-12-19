@@ -175,6 +175,7 @@ int main(void)
     }
     if(input == "version" || input == "ver"){std::cout<<VERSION<<"\n"; continue;}
     if(input == "commands"){list_commands(data_file);continue;}
+    if(input == "reload-commands" || input == "_rs"){init_command_system(run_path+"/data/command.data");continue;}
 
     std::vector<std::string> args;
     std::stringstream ss(input);
