@@ -14,7 +14,12 @@ mv ./modules/mv
 famous-saying ./modules/famous-saying
 fs ./modules/famous-saying
 cp ./modules/cp
+size ./modules/size
 
 # own config
 
 nvim /usr/bin/nvim
+g++ /usr/bin/g++
+gcc /usr/bin/gcc
+make /usr/bin/make
+git /usr/bin/git
