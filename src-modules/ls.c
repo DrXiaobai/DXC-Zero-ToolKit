@@ -26,10 +26,34 @@ static int list_directory(const char *path, int show_header)
 
     struct stat st;
     if(fstatat(dirfd(dir), entry->d_name, &st, 0)==0 && S_ISDIR(st.st_mode)){
-      printf("\033[1;34m%s\033[0m/\n", entry->d_name);
+      // printf("\033[1;34m%s\033[0m/\n", entry->d_name);
+      // dir
+      int n = (int)strlen(entry->d_name);
+      int r1 = 78, g1 = 42, b1 = 58;
+      int r2 = 233, g2 = 228, b2 = 213;
+      for(int i=0;i<n;++i){
+        float t = (float) i/n;
+        int r = (1-t)*r1 + t*r2;
+        int g = (1-t)*g1 + t*g2;
+        int b = (1-t)*b1 + t*b2;
+        printf("\033[38;2;%d;%d;%dm%c", r, g, b, entry->d_name[i]);
+      }
+      printf("\033[0m\n");
     }
     else{
-      printf("\033[0;37m%s\033[0m\n", entry->d_name);
+      // printf("\033[0;37m%s\033[0m\n", entry->d_name);
+      // file
+      int n = (int)strlen(entry->d_name);
+      int r1 = 36, g1 = 56, b1 = 54;
+      int r2 = 231, g2 = 236, b2 = 232;
+      for(int i=0;i<n;++i){
+        float t = (float) i/n;
+        int r = (1-t)*r1 + t*r2;
+        int g = (1-t)*g1 + t*g2;
+        int b = (1-t)*b1 + t*b2;
+        printf("\033[38;2;%d;%d;%dm%c", r, g, b, entry->d_name[i]);
+      }
+      printf("\033[0m\n");
     }
   }
 

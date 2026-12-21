@@ -40,6 +40,7 @@ DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads 
 | 'reload-commands', '_rs' | Reload the commands in the data/commands.data |
 | 'size <file>' | Print size of the file |
 | 'cp <file> <file>' | Copy the file |
+| 'echo <arg1> <arg2>' | Print something |
 | `exit` | Exit DXC Zero |
 
 ### Requirements

@@ -164,7 +164,21 @@ int main(void)
   std::string data_file = run_path+"/data/command.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
   while(running){
-  std::cout<<"\033[33m("<<getcwd(NULL, 0)<<")\033[37m"<<"-> "<<"\033[1;34m";
+    char *cwd = getcwd(NULL, 0);
+    std::string cit = "";
+    if(!cwd)
+      cit = std::string("(")+std::string("?")+std::string(") >");
+    else
+      cit = std::string("(")+cwd+std::string(") >");
+    int r1 = 155, g1 = 47, b1 = 75;
+    int r2 = 227, g2 = 194, b2 = 199;
+    for(int i=0;i<cit.length();i++){
+      float t = (float) i/cit.length();
+      int r = (1-t)*r1 + t*r2;
+      int g = (1-t)*g1 + t*g2;
+      int b = (1-t)*b1 + t*b2;
+      printf("\033[38;2;%d;%d;%dm%c", r, g, b, cit[i]);
+    }
     
     if(!std::getline(std::cin, input)) break;
     if(input.empty()) continue;
@@ -210,6 +224,7 @@ int main(void)
       }
       find_command(args, data_file, run_path);
     }
+    free(cwd);
   }
 
   return 0;
