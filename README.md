@@ -12,7 +12,7 @@ so happy new year!
 
 DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads commands from `data/command.data` and launches independent executable modules.
 
-### Features (2026-12-26 CST)
+### Features (2026-12-31 CST)
 
 - Custom command registration
 - Independent C/C++ modules
