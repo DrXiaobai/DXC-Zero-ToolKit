@@ -1,5 +1,13 @@
 ### README ###
 
+# Happy New Year!
+
+Happy New Year!
+Today is day of end of this year
+and next is the 2027
+so happy new year!
+--DrXiaobai
+
 # DXC Zero CLI
 
 DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads commands from `data/command.data` and launches independent executable modules.
