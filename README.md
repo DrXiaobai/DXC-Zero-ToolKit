@@ -17,6 +17,7 @@ DXC Zero is a lightweight command-line shell written in C++ for Linux. It loads 
 - Print famous-saying
 - Print size of the file
 - More Corlor
+- Color config
 
 ### Built-in Commands
 
@@ -86,17 +87,19 @@ Run it from the repository root so that it can find `data/command.data` and the 
 
 ```text
 DXC-Zero-ToolKit/
-├── dxcZ-main.cpp
-├── Makefile
-├── data/
-│   └── command.data
-├── header/
-│   └── defines.h
-├── src-modules/
-│   ├── cat.c
-│   ├── ls.c
-│   └── ...
-└── modules/
+|-- dxcZ-main.cpp
+|-- Makefile
+|-- data/
+|   |-- command.data
+|   |-- config.data
+|   |-- help.data
+|-- header/
+|   |-- defines.h
+|-- src-modules/
+|   |-- cat.c
+|   |-- ls.c
+|   |-- ...
+|-- modules/
 ```
 
 ### Command Configuration

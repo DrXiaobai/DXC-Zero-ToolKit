@@ -152,6 +152,72 @@ void list_commands(const std::string &data_file)
   }
 }
 
+int getConfigClr(int &r1, int &g1, int &b1, int &r2, int &g2, int &b2, std::string &config_file_path)
+{
+  // read config
+  std::ifstream config_file(config_file_path);
+  if(!config_file.is_open()){return 1;}
+
+  std::string line;
+  int line_num = 0;
+  while(std::getline(config_file, line)){
+    if(line.empty()||line[0]=='#') continue;
+    std::istringstream iss(line);
+    struct Clr
+    {
+      std::string clr_name;
+      std::string value1;
+      std::string value2;
+      std::string value3;
+    };
+    Clr clr;
+    iss>>clr.clr_name>>clr.value1>>clr.value2>>clr.value3;
+    if(clr.clr_name == "a"){
+      if(!(std::stoi(clr.value1)<=255 && std::stoi(clr.value1)>=0)){
+        return 1;
+      }
+      if(!(std::stoi(clr.value2)<=255 && std::stoi(clr.value2)>=0)){
+        return 1;
+      }
+      if(!(std::stoi(clr.value3)<=255 && std::stoi(clr.value3)>=0)){
+        return 1;
+      }
+      r1 = std::stoi(clr.value1);
+      g1 = std::stoi(clr.value2);
+      b1 = std::stoi(clr.value3);
+    }
+    if(clr.clr_name == "b"){
+      if(!(std::stoi(clr.value1)<=255 && std::stoi(clr.value1)>=0)){
+        return 1;
+      }
+      if(!(std::stoi(clr.value2)<=255 && std::stoi(clr.value2)>=0)){
+        return 1;
+      }
+      if(!(std::stoi(clr.value3)<=255 && std::stoi(clr.value3)>=0)){
+        return 1;
+      }
+      r2 = std::stoi(clr.value1);
+      g2 = std::stoi(clr.value2);
+      b2 = std::stoi(clr.value3);
+    }
+    if(clr.clr_name == "def" || clr.clr_name == "deflaut"){
+      return 0;
+    }
+  }
+
+  return 0;
+}
+
+int getConfigClr(std::string &config_file_path)
+{
+  std::ifstream config_file(config_file_path);
+  if(!config_file.is_open()){
+    return 1;
+  }
+
+  return 0;
+}
+
 int main(void)
 {
   static const std::string path = get_executable_dir()+" -> ";
@@ -162,7 +228,11 @@ int main(void)
   std::string run_path = get_executable_dir();
   std::string input = "";
   std::string data_file = run_path+"/data/command.data";
+  std::string config_file = run_path+"/data/config.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
+  if(getConfigClr(config_file)){
+    printf("Init system: [WARING] cannot read config.data's config about color, use deflaut config!\n");
+  }
   while(running){
     char *cwd = getcwd(NULL, 0);
     std::string cit = "";
@@ -170,8 +240,12 @@ int main(void)
       cit = std::string("(")+std::string("?")+std::string(") >");
     else
       cit = std::string("(")+cwd+std::string(") >");
-    int r1 = 155, g1 = 47, b1 = 75;
-    int r2 = 227, g2 = 194, b2 = 199;
+
+    int r1 = 155, g1 = 47, b1 = 75; // default
+    int r2 = 227, g2 = 194, b2 = 199; // default
+    if(getConfigClr(r1, g1, b1, r2, g2, b2, config_file)){
+      printf("Waring: fail to read config color!\n");
+    }
     for(int i=0;i<cit.length();i++){
       float t = (float) i/cit.length();
       int r = (1-t)*r1 + t*r2;
