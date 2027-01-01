@@ -4,7 +4,7 @@ iv ./modules/image-view
 help ./modules/help
 hex-view ./modules/hex-view
 ls ./modules/ls
-l ./modules/l
+l ./modules/ls
 tree-ls ./modules/tree-ls
 cat ./modules/cat
 touch ./modules/touch

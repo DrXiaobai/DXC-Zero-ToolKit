@@ -208,11 +208,43 @@ int getConfigClr(int &r1, int &g1, int &b1, int &r2, int &g2, int &b2, std::stri
   return 0;
 }
 
-int getConfigClr(std::string &config_file_path)
+int getConfig(std::string &config_file_path)
 {
   std::ifstream config_file(config_file_path);
   if(!config_file.is_open()){
     return 1;
+  }
+
+  return 0;
+}
+
+int getConfigOfMsgForEnter(std::string &config_file_path)
+{
+  std::ifstream config_file(config_file_path);
+  if(!config_file.is_open()){return 1;}
+
+  std::string line;
+  int line_num = 0;
+  while(std::getline(config_file, line)){
+    if(line.empty()||line[0]=='#') continue;
+    std::istringstream iss(line);
+    struct Config
+    {
+      std::string config_name;
+      std::string config_value;
+    };
+    Config config;
+    iss>>config.config_name>>config.config_value;
+    if(config.config_name == "hello-str"){
+      if(config.config_value[config.config_value.length()] != '\n'){  
+        printf("%s\n", config.config_value.c_str());
+        return 0;
+      }
+      else{
+        printf("%s", config.config_value.c_str());
+        return 0;
+      }
+    }
   }
 
   return 0;
@@ -230,9 +262,10 @@ int main(void)
   std::string data_file = run_path+"/data/command.data";
   std::string config_file = run_path+"/data/config.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
-  if(getConfigClr(config_file)){
-    printf("Init system: [WARING] cannot read config.data's config about color, use deflaut config!\n");
+  if(getConfig(config_file)){
+    printf("cannot read config.data file!\n");
   }
+  getConfigOfMsgForEnter(config_file);
   while(running){
     char *cwd = getcwd(NULL, 0);
     std::string cit = "";
