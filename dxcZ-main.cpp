@@ -5,11 +5,13 @@
 #include <cstdlib>
 #include <vector>
 #include <sstream>
-#include "./header/defines.h"
 #include <unistd.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
 #include <limits.h>
+#include <csignal>
+
+#include "./header/defines.h"
 
 void find_command(const std::vector<std::string> &args, const std::string &data_file, const std::string &run_path);
 
@@ -246,21 +248,23 @@ int getConfigOfMsgForEnter(std::string &config_file_path)
       }
     }
   }
-
   return 0;
 }
 
+void sigint_endl(int){}
+
 int main(void)
 {
+  std::signal(SIGINT, sigint_endl);
   static const std::string path = get_executable_dir()+" -> ";
 
   std::string command = "";
   int running = 1;
   
   std::string run_path = get_executable_dir();
+  std::string config_file = run_path+"/data/config.data";
   std::string input = "";
   std::string data_file = run_path+"/data/command.data";
-  std::string config_file = run_path+"/data/config.data";
   if(init_command_system(run_path+"/data/command.data")){return 1;}
   if(getConfig(config_file)){
     printf("cannot read config.data file!\n");
@@ -272,21 +276,21 @@ int main(void)
     if(!cwd)
       cit = std::string("(")+std::string("?")+std::string(") >");
     else
-      cit = std::string("(")+cwd+std::string(") >");
+        cit = std::string("(")+cwd+std::string(") >");
 
-    int r1 = 155, g1 = 47, b1 = 75; // default
-    int r2 = 227, g2 = 194, b2 = 199; // default
-    if(getConfigClr(r1, g1, b1, r2, g2, b2, config_file)){
-      printf("Waring: fail to read config color!\n");
-    }
-    for(int i=0;i<cit.length();i++){
-      float t = (float) i/cit.length();
-      int r = (1-t)*r1 + t*r2;
-      int g = (1-t)*g1 + t*g2;
-      int b = (1-t)*b1 + t*b2;
-      printf("\033[38;2;%d;%d;%dm%c", r, g, b, cit[i]);
-    }
-    
+      int r1 = 155, g1 = 47, b1 = 75; // default
+      int r2 = 227, g2 = 194, b2 = 199; // default
+      if(getConfigClr(r1, g1, b1, r2, g2, b2, config_file)){
+        printf("Waring: fail to read config color!\n");
+      }
+      for(int i=0;i<cit.length();i++){
+        float t = (float) i/cit.length();
+        int r = (1-t)*r1 + t*r2;
+        int g = (1-t)*g1 + t*g2;
+        int b = (1-t)*b1 + t*b2;
+        printf("\033[38;2;%d;%d;%dm%c", r, g, b, cit[i]);
+      }
+
     if(!std::getline(std::cin, input)) break;
     if(input.empty()) continue;
     if(input == "exit") break;
@@ -362,14 +366,6 @@ void find_command(const std::vector<std::string> &args, const std::string &data_
       found = 1;
       
       std::vector<std::string> exec_args;
-      
-      /*if(exec_path.rfind("./", 0) == 0){
-        exec_args.push_back(run_path+"/"+exec_path.substr(2));
-      }
-      else{
-        exec_args.push_back(exec_path);
-      }*/
-
       exec_args.push_back(resolve_path(run_path, exec_path));
 
       for(size_t i=1;i<args.size();++i){
